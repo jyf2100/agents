@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>图片测试</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        img { max-width: 500px; margin: 20px 0; border: 1px solid #ddd; }
+        .test-section { margin: 30px 0; padding: 20px; background: #f9f9f9; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <h1>图片加载测试</h1>
+    
+    <div class="test-section">
+        <h2>使用绝对路径测试</h2>
+        <img src="/mnt/disk01/workspaces/worksummary/agents/images/01-context-strategy.png" 
+             alt="测试图片1"
+             onerror="this.style.background='#fee'; this.alt='图片加载失败';">
+        <p>路径: /mnt/disk01/workspaces/worksummary/agents/images/01-context-strategy.png</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>使用相对路径测试</h2>
+        <img src="images/01-context-strategy.png" 
+             alt="测试图片2"
+             onerror="this.style.background='#fee'; this.alt='图片加载失败';">
+        <p>路径: images/01-context-strategy.png</p>
+    </div>
+    
+    <div class="test-section">
+        <h2>使用file://协议测试</h2>
+        <img src="file:///mnt/disk01/workspaces/worksummary/agents/images/01-context-strategy.png" 
+             alt="测试图片3"
+             onerror="this.style.background='#fee'; this.alt='图片加载失败';">
+        <p>路径: file:///mnt/disk01/workspaces/worksummary/agents/images/01-context-strategy.png</p>
+    </div>
+    
+    <script>
+        console.log('当前页面URL:', window.location.href);
+        console.log('当前路径:', window.location.pathname);
+    </script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+{
+  "writing_style": {
+    "tone": "专业亲切",
+    "length": "2000-3000字",
+    "structure": "Why-What-How",
+    "language_style": "简洁明了"
+  },
+  "content_preferences": {
+    "include_cases": true,
+    "include_images": true,
+    "include_tips": true,
+    "include_summary": true
+  },
+  "quality_standards": {
+    "ai_threshold": 30,
+    "fact_check": true,
+    "readability_score": 80,
+    "engagement_score": 85
+  },
+  "publishing_settings": {
+    "auto_save": true,
+    "backup_enabled": true,
+    "platforms": [
+      "微信公众号",
+      "知乎",
+      "掘金"
+    ]
+  }
+}

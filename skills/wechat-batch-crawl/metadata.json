@@ -1,0 +1,41 @@
+{
+  "name": "wechat-batch-crawl",
+  "description": "Advanced WeChat article batch scraper with anti-crawl mechanisms, date-based filtering, and intelligent retry logic",
+  "activation": "When you need to batch scrape WeChat articles from RSS feeds, specify target dates, list available articles, or manage crawled content",
+  "category": "content-acquisition",
+  "version": "1.0.0",
+  "author": {
+    "name": "Roc Ju",
+    "role": "Tech Lead & Content Curator"
+  },
+  "tags": ["wechat", "scraper", "rss", "batch", "anti-crawl", "content-management"],
+  "prerequisites": [
+    "Python 3.8+",
+    "requests library",
+    "beautifulsoup4 library",
+    "html2text library",
+    "Active RSS feed service at configured URL"
+  ],
+  "related_skills": ["ai-clone", "content-summarizer"],
+  "features": {
+    "date_targeting": "Scrape articles for specific dates (YYYY-MM-DD format)",
+    "anti_crawl": "Smart adaptive delays, random user agents, request throttling",
+    "multi_threading": "Concurrent scraping with configurable worker pool (default: 3)",
+    "deduplication": "Automatic detection and skipping of already scraped articles",
+    "retry_mechanism": "Configurable retry limits for failed requests",
+    "batch_operations": "Process multiple dates or URL lists in one command"
+  },
+  "configuration": {
+    "rss_feed_url": "http://172.32.153.184:8001/feed/all.rss",
+    "output_base_dir": "/mnt/disk01/workspaces/worksummary/agents/10-微信批量爬取",
+    "max_workers": 3,
+    "delay_range": [5, 15],
+    "failed_retry_limit": 3
+  },
+  "output_formats": {
+    "articles": "Markdown (.md files in date-named directories)",
+    "metadata": "JSON (metadata.json per article)",
+    "reports": "JSON (scrape_report_YYYYMMDD.json)",
+    "indexes": "JSON/MDB (article_index files)"
+  }
+}

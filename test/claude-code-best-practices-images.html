@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code Best Practices Visualizations</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+        .slide {
+            width: 720px;
+            height: 405px;
+            position: relative;
+            overflow: hidden;
+            background: white;
+        }
+
+        /* Slide 1: Context Management Strategy */
+        .slide1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+        }
+        .slide1 h1 {
+            font-size: 36px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .context-layers {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+        }
+        .layer {
+            text-align: center;
+            width: 150px;
+        }
+        .layer-circle {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            border: 3px solid white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+            font-weight: bold;
+        }
+
+        /* Slide 2: Before/After Code Review */
+        .slide2 {
+            padding: 30px;
+        }
+        .slide2 h1 {
+            font-size: 32px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .comparison {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        .before, .after {
+            flex: 1;
+            padding: 20px;
+            border-radius: 10px;
+        }
+        .before {
+            background: #fee;
+            border: 2px solid #fcc;
+        }
+        .after {
+            background: #efe;
+            border: 2px solid #cfc;
+        }
+        .comparison h2 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .metric {
+            display: flex;
+            justify-content: space-between;
+            margin: 10px 0;
+            padding: 8px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 5px;
+        }
+        .arrow {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            color: #3498db;
+        }
+
+        /* Slide 3: Performance Metrics */
+        .slide3 {
+            background: linear-gradient(to right, #2c3e50, #34495e);
+            color: white;
+            padding: 30px;
+        }
+        .slide3 h1 {
+            font-size: 32px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+        .metric-card {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .metric-number {
+            font-size: 48px;
+            font-weight: bold;
+            color: #3498db;
+            margin: 10px 0;
+        }
+        .metric-label {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* Slide 4: Architecture Migration */
+        .slide4 {
+            padding: 30px;
+            background: #f8f9fa;
+        }
+        .slide4 h1 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .migration-flow {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 50px;
+        }
+        .arch-box {
+            width: 200px;
+            height: 150px;
+            border: 3px solid;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px;
+            font-weight: bold;
+        }
+        .monolith {
+            border-color: #e74c3c;
+            background: #fee;
+            color: #c0392b;
+        }
+        .microservices {
+            border-color: #27ae60;
+            background: #efe;
+            color: #229954;
+        }
+        .arrow-flow {
+            font-size: 36px;
+            color: #3498db;
+        }
+        .phase-label {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            font-size: 14px;
+            color: #7f8c8d;
+        }
+
+        /* Slide 5: TDD Workflow */
+        .slide5 {
+            padding: 30px;
+            background: #ecf0f1;
+        }
+        .slide5 h1 {
+            font-size: 28px;
+            color: #2c3e50;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        .tdd-cycle {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 20px auto;
+        }
+        .tdd-step {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: #3498db;
+            color: white;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 10px;
+            font-weight: bold;
+            font-size: 14px;
+        }
+        .step1 { top: 0; left: 90px; background: #e74c3c; }
+        .step2 { top: 90px; right: 0; background: #f39c12; }
+        .step3 { bottom: 0; left: 90px; background: #27ae60; }
+        .step4 { top: 90px; left: 0; background: #9b59b6; }
+        .tdd-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: #2c3e50;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+
+        /* Slide 6: Team Collaboration */
+        .slide6 {
+            padding: 30px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        .slide6 h1 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .team-member {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            text-align: center;
+        }
+        .member-icon {
+            width: 60px;
+            height: 60px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            margin: 0 auto 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+        .connections {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+        }
+        .connection-line {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            height: 2px;
+            transform-origin: left center;
+        }
+    </style>
+</head>
+<body>
+
+<!-- Slide 1: Context Management Strategy -->
+<div class="slide slide1">
+    <h1>分层上下文策略</h1>
+    <div class="context-layers">
+        <div class="layer">
+            <div class="layer-circle">项目层</div>
+            <p>架构概览</p>
+            <p>依赖关系</p>
+        </div>
+        <div class="layer">
+            <div class="layer-circle">模块层</div>
+            <p>服务边界</p>
+            <p>API契约</p>
+        </div>
+        <div class="layer">
+            <div class="layer-circle">任务层</div>
+            <p>当前焦点</p>
+            <p>重构范围</p>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 2: Before/After Code Review -->
+<div class="slide slide2">
+    <h1>AI赋能的代码审查</h1>
+    <div class="comparison">
+        <div class="before">
+            <h2>传统审查 ❌</h2>
+            <div class="metric">
+                <span>平均时间</span>
+                <span>2小时</span>
+            </div>
+            <div class="metric">
+                <span>发现Bug</span>
+                <span>60%</span>
+            </div>
+            <div class="metric">
+                <span>格式问题</span>
+                <span>反复修改</span>
+            </div>
+            <div class="metric">
+                <span>团队满意度</span>
+                <span>⭐⭐</span>
+            </div>
+        </div>
+        <div class="arrow">→</div>
+        <div class="after">
+            <h2>AI辅助审查 ✅</h2>
+            <div class="metric">
+                <span>平均时间</span>
+                <span>30分钟</span>
+            </div>
+            <div class="metric">
+                <span>发现Bug</span>
+                <span>90%</span>
+            </div>
+            <div class="metric">
+                <span>格式问题</span>
+                <span>自动修复</span>
+            </div>
+            <div class="metric">
+                <span>团队满意度</span>
+                <span>⭐⭐⭐⭐⭐</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 3: Performance Metrics -->
+<div class="slide slide3">
+    <h1>Claude Code 效果数据</h1>
+    <div class="metrics-grid">
+        <div class="metric-card">
+            <div class="metric-number">10h</div>
+            <div class="metric-label">每周节省时间</div>
+            <div class="metric-label">用于学习新技术</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-number">60%</div>
+            <div class="metric-label">代码审查时间减少</div>
+            <div class="metric-label">专注架构讨论</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-number">3天</div>
+            <div class="metric-label">微服务重构时间</div>
+            <div class="metric-label">原计划2周</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-number">300%</div>
+            <div class="metric-label">系统吞吐量提升</div>
+            <div class="metric-label">性能优化成果</div>
+        </div>
+    </div>
+</div>
+
+<!-- Slide 4: Architecture Migration -->
+<div class="slide slide4">
+    <h1>架构演进：单体到微服务</h1>
+    <div class="migration-flow">
+        <div class="arch-box monolith">
+            单体应用
+            <br>
+            所有功能耦合
+        </div>
+        <div class="arrow-flow">→</div>
+        <div class="arch-box" style="border-color: #f39c12; background: #ffeaa7; color: #d68910;">
+            绞杀模式
+            <br>
+            逐步替换
+        </div>
+        <div class="arrow-flow">→</div>
+        <div class="arch-box microservices">
+            微服务架构
+            <br>
+            服务解耦
+        </div>
+    </div>
+    <div class="phase-label">
+        识别边界 → 提取服务 → 数据迁移 → 完全解耦
+    </div>
+</div>
+
+<!-- Slide 5: TDD Workflow -->
+<div class="slide slide5">
+    <h1>TDD的AI加速器</h1>
+    <div class="tdd-cycle">
+        <div class="tdd-step step1">编写测试<br>AI生成</div>
+        <div class="tdd-step step2">运行测试<br>预期失败</div>
+        <div class="tdd-step step3">编写代码<br>AI辅助实现</div>
+        <div class="tdd-step step4">重构优化<br>AI建议</div>
+        <div class="tdd-center">快速<br>迭代</div>
+    </div>
+    <div style="text-align: center; margin-top: 20px; color: #7f8c8d;">
+        测试驱动开发，AI让每个循环都高效
+    </div>
+</div>
+
+<!-- Slide 6: Team Collaboration -->
+<div class="slide slide6">
+    <h1>团队协作新范式</h1>
+    <div style="position: relative; height: 250px;">
+        <div class="connections">
+            <!-- Connection lines would be drawn here -->
+        </div>
+        <div class="team-grid">
+            <div class="team-member">
+                <div class="member-icon">👨‍💻</div>
+                <p>开发者</p>
+                <p style="font-size: 12px;">专注创造</p>
+            </div>
+            <div class="team-member">
+                <div class="member-icon">🤖</div>
+                <p>AI助手</p>
+                <p style="font-size: 12px;">处理重复</p>
+            </div>
+            <div class="team-member">
+                <div class="member-icon">👨‍💼</div>
+                <p>架构师</p>
+                <p style="font-size: 12px;">设计决策</p>
+            </div>
+            <div class="team-member">
+                <div class="member-icon">👩‍🔬</div>
+                <p>测试工程师</p>
+                <p style="font-size: 12px;">质量保证</p>
+            </div>
+            <div class="team-member">
+                <div class="member-icon">📚</div>
+                <p>知识库</p>
+                <p style="font-size: 12px;">智能文档</p>
+            </div>
+            <div class="team-member">
+                <div class="member-icon">🔄</div>
+                <p>CI/CD</p>
+                <p style="font-size: 12px;">自动化</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>

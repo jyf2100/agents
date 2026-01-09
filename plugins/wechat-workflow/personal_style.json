@@ -1,0 +1,27 @@
+{
+  "style_characteristics": {
+    "favorite_expressions": [
+      "说实话",
+      "我觉得",
+      "最重要的是"
+    ],
+    "case_preferences": [
+      "真实项目经验",
+      "踩坑经历",
+      "最佳实践"
+    ],
+    "structure_patterns": [
+      "问题引入→解决方案→实际应用→总结反思"
+    ],
+    "interaction_methods": [
+      "提问互动",
+      "经验分享",
+      "观点讨论"
+    ]
+  },
+  "avoidance_list": [
+    "过于学术化表达",
+    "冗长技术细节",
+    "缺乏案例支撑"
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "name": "agents",
+  "version": "1.0.0",
+  "description": "> **⚡ Updated for Sonnet 4.5 & Haiku 4.5** — All agents optimized for latest models with hybrid orchestration > > **🎯 Agent Skills Enabled** — 47 specialized skills extend Claude's capabilities across plugins with progressive disclosure",
+  "main": "claude-code-report-2025.js",
+  "directories": {
+    "doc": "docs",
+    "test": "test"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wshobson/agents.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/wshobson/agents/issues"
+  },
+  "homepage": "https://github.com/wshobson/agents#readme",
+  "dependencies": {
+    "docx": "^9.5.1",
+    "jsonwebtoken": "^9.0.3",
+    "pptxgenjs": "^4.0.1",
+    "z-ai-web-dev-sdk": "^0.0.15"
+  }
+}
